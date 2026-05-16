@@ -7,13 +7,13 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 1. Install dependencies
 
    ```bash
-   npm install
+   npm install or bun install
    ```
 
 2. Start the app
 
    ```bash
-   npx expo start
+   npx expo start or bunx expo start
    ```
 
 In the output, you'll find options to open the app in a
@@ -32,6 +32,13 @@ When you're ready, run:
 ```bash
 npm run reset-project
 ```
+
+or
+
+```bash
+bun run reset-project
+```
+
 
 This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
 
