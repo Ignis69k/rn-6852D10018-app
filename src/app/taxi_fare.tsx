@@ -29,50 +29,39 @@ export default function TaxiFare() {
         let totalFare = 0;
 
         if (dist > 0) {
-            // First km
             totalFare += 35;
             let remainingDist = dist - 1;
 
             if (remainingDist > 0) {
-                // km 2 - 10 (next 9 kms)
                 const d = Math.min(remainingDist, 9);
                 totalFare += d * 6.50;
                 remainingDist -= d;
             }
             if (remainingDist > 0) {
-                // km 11 - 20 (next 10 kms)
                 const d = Math.min(remainingDist, 10);
                 totalFare += d * 7.00;
                 remainingDist -= d;
             }
             if (remainingDist > 0) {
-                // km 21 - 40 (next 20 kms)
                 const d = Math.min(remainingDist, 20);
                 totalFare += d * 8.00;
                 remainingDist -= d;
             }
             if (remainingDist > 0) {
-                // km 41 - 60 (next 20 kms)
                 const d = Math.min(remainingDist, 20);
                 totalFare += d * 8.50;
                 remainingDist -= d;
             }
             if (remainingDist > 0) {
-                // km 61 - 80 (next 20 kms)
                 const d = Math.min(remainingDist, 20);
                 totalFare += d * 9.00;
                 remainingDist -= d;
             }
             if (remainingDist > 0) {
-                // km 81+
                 totalFare += remainingDist * 10.50;
             }
         }
-
-        // Add traffic time cost (3 THB per minute)
         totalFare += t * 3;
-
-        // Taxi fare typically rounds up to odd numbers or uses Math.ceil, but simple fixed 2 decimals is good here unless specified.
         setFare(totalFare.toFixed(2));
     };
 
@@ -151,11 +140,11 @@ export default function TaxiFare() {
 const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
-        backgroundColor: '#d9ff00cb', // Match header color so the status bar area blends
+        backgroundColor: '#d9ff00cb',
     },
     keyboardView: {
         flex: 1,
-        backgroundColor: '#FDF8FE', // Background of the rest of the app
+        backgroundColor: '#FDF8FE',
     },
     header: {
         backgroundColor: '#FFC107',
